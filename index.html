@@ -126,6 +126,23 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 }
 @media(max-width:370px){#home .home-hero h1{font-size:36px}#home .hero-ctas{grid-template-columns:1fr}}
 
+
+/* Final navigation polish: clear account actions, always visible at the top. */
+header{position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(16,43,89,.045)}
+.nav-actions{align-items:center;flex-wrap:nowrap}
+#headerLoginButton,#headerRegisterButton{white-space:nowrap;min-height:44px;border-radius:12px;font-weight:750}
+@media(max-width:760px){
+ .nav{padding:11px 14px;gap:8px}
+ .brand{font-size:clamp(18px,5vw,22px);white-space:nowrap;letter-spacing:-.6px}
+ .nav-actions{gap:6px}
+ #headerLoginButton,#headerRegisterButton{padding:10px 11px;font-size:12px;min-height:42px}
+}
+@media(max-width:360px){
+ .nav{padding-left:10px;padding-right:10px}
+ .brand{font-size:17px}
+ #headerLoginButton,#headerRegisterButton{padding:9px 8px;font-size:11px}
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -135,7 +152,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 <meta name="apple-mobile-web-app-title" content="SwiftData NG">
 
 </head><body>
-<header><div class="nav"><div class="brand">SwiftData <span>NG</span></div><div class="nav-actions"><button id="dashboardMenuToggle" class="menu-toggle hidden" type="button" aria-label="Open dashboard menu" aria-expanded="false" onclick="toggleDashboardMenu()">☰</button><button id="installAppButton" class="secondary hidden" type="button" onclick="installSwiftDataApp()">Install App</button><button id="headerLoginButton" class="secondary" onclick="openModal('loginModal')">Customer Login</button><button id="headerRegisterButton" class="primary" onclick="openModal('registerModal')">Create account</button></div></div></header><div id="menuBackdrop" class="menu-backdrop" onclick="closeDashboardMenu()"></div>
+<header><div class="nav"><div class="brand">SwiftData <span>NG</span></div><div class="nav-actions"><button id="dashboardMenuToggle" class="menu-toggle hidden" type="button" aria-label="Open dashboard menu" aria-expanded="false" onclick="toggleDashboardMenu()">☰</button><button id="installAppButton" class="secondary hidden" type="button" onclick="installSwiftDataApp()">Install App</button><button id="headerLoginButton" class="secondary" onclick="openModal('loginModal')">Log in</button><button id="headerRegisterButton" class="primary" onclick="openModal('registerModal')">Get started</button></div></div></header><div id="menuBackdrop" class="menu-backdrop" onclick="closeDashboardMenu()"></div>
 <main id="home">
  <section class="home-hero">
   <div class="hero-copy">
@@ -143,7 +160,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
    <h1>Your everyday <span>top-ups,</span> made easy.</h1>
    <p class="hero-description">Buy data and airtime for your favourite Nigerian networks. Sign in to manage your services, wallet and transaction history from one account.</p>
    <div class="hero-ctas">
-    <button class="primary" onclick="openModal('registerModal')">Create an account&nbsp; →</button>
+    <button class="primary" onclick="openModal('registerModal')">Get started&nbsp; →</button>
     <button class="hero-outline" onclick="document.getElementById('purchase').scrollIntoView({behavior:'smooth'})">View our services</button>
    </div>
   </div>
