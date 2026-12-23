@@ -496,17 +496,20 @@ async function loadNotifications(showPopup=false){
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError||!user)throw new Error('Please sign in again to view notifications.');
   const now=new Date().toISOString();
-  const [personalResult,generalResult]=await Promise.all([
+  const [personalResult,generalResult,generalReadsResult]=await Promise.all([
    supabaseClient.from('notifications').select('id,title,message,notification_type,is_read,created_at,metadata').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50),
-   supabaseClient.from('general_notifications').select('id,title,message,notification_type,published_at,created_at,metadata').eq('is_active',true).lte('published_at',now).or('expires_at.is.null,expires_at.gt.'+now).order('published_at',{ascending:false}).limit(50)
+   supabaseClient.from('general_notifications').select('id,title,message,notification_type,published_at,created_at,metadata').eq('is_active',true).lte('published_at',now).or('expires_at.is.null,expires_at.gt.'+now).order('published_at',{ascending:false}).limit(50),
+   supabaseClient.from('general_notification_reads').select('notification_id').eq('user_id',user.id)
   ]);
   if(personalResult.error)throw personalResult.error;
   if(generalResult.error)throw new Error('Personal notifications loaded, but general updates could not be loaded: '+generalResult.error.message);
+  if(generalReadsResult.error)throw new Error('Could not check announcement read status: '+generalReadsResult.error.message);
+  const readGeneralIds=new Set((generalReadsResult.data||[]).map(x=>String(x.notification_id)));
   const personal=(personalResult.data||[]).map(x=>({...x,_source:'personal',_date:x.created_at}));
-  const general=(generalResult.data||[]).map(x=>({...x,_source:'general',is_read:true,_date:x.published_at||x.created_at,notification_type:x.notification_type||'announcement'}));
+  const general=(generalResult.data||[]).map(x=>({...x,_source:'general',is_read:readGeneralIds.has(String(x.id)),_date:x.published_at||x.created_at,created_at:x.published_at||x.created_at,notification_type:x.notification_type||'announcement'}));
   const combined=[...personal,...general].sort((a,b)=>new Date(b._date||0)-new Date(a._date||0));
   renderNotifications(combined);
-  const unread=personal.filter(x=>!x.is_read);
+  const unread=[...personal.filter(x=>!x.is_read),...general.filter(x=>!x.is_read)].sort((a,b)=>new Date(b._date||0)-new Date(a._date||0));
   status.textContent=combined.length?`Showing ${personal.length} personal notification${personal.length===1?'':'s'} and ${general.length} general update${general.length===1?'':'s'}.`:'There are no notifications right now.';
   pendingUnreadNotifications=unread;
   if(showPopup&&transactionPinReady)showUnreadNotificationPopups(unread);
@@ -538,8 +541,13 @@ async function markPopupNotificationRead(){
  try{
   const {data:{user},error:userError}=await supabaseClient.auth.getUser();
   if(userError||!user)throw new Error('Please sign in again.');
-  const {error}=await supabaseClient.from('notifications').update({is_read:true,read_at:new Date().toISOString()}).eq('id',activePopupNotification.id).eq('user_id',user.id);
-  if(error)throw error;
+  if(activePopupNotification._source==='general'){
+   const {error}=await supabaseClient.from('general_notification_reads').upsert({user_id:user.id,notification_id:activePopupNotification.id,read_at:new Date().toISOString()},{onConflict:'user_id,notification_id'});
+   if(error)throw error;
+  }else{
+   const {error}=await supabaseClient.from('notifications').update({is_read:true,read_at:new Date().toISOString()}).eq('id',activePopupNotification.id).eq('user_id',user.id);
+   if(error)throw error;
+  }
   pendingUnreadNotifications=pendingUnreadNotifications.filter(x=>String(x.id)!==String(activePopupNotification.id));
   activePopupNotification=null;
   await loadNotifications();
@@ -553,21 +561,22 @@ function dismissNotificationPopup(){activePopupNotification=null;document.getEle
 function renderNotifications(items){
  const list=document.getElementById('notificationsList');if(!list)return;list.replaceChildren();let unread=0;
  items.forEach(item=>{
-  const isGeneral=item._source==='general';if(!isGeneral&&!item.is_read)unread++;
-  const card=document.createElement('article');card.className='notification-item'+(!isGeneral&&!item.is_read?' unread':'');
+  const isGeneral=item._source==='general';if(!item.is_read)unread++;
+  const card=document.createElement('article');card.className='notification-item'+(!item.is_read?' unread':'');
   const top=document.createElement('div');top.className='notification-top';
   const title=document.createElement('strong');title.textContent=item.title||'SwiftData NG update';
   const time=document.createElement('time');time.textContent=item._date?new Date(item._date).toLocaleString():'Date unavailable';top.append(title,time);
   const message=document.createElement('p');message.textContent=item.message||'';
   const actions=document.createElement('div');actions.className='notification-actions';
   const type=document.createElement('span');type.className='muted small';type.textContent=isGeneral?'General announcement':String(item.notification_type||'general').replace(/_/g,' ');actions.append(type);
-  if(!isGeneral&&!item.is_read){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Mark as read';button.addEventListener('click',()=>markNotificationRead(item.id));actions.append(button);}
+  if(!item.is_read){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Mark as read';button.addEventListener('click',()=>isGeneral?markGeneralNotificationRead(item.id):markNotificationRead(item.id));actions.append(button);}
   card.append(top,message,actions);list.append(card);
  });
  if(!items.length){const empty=document.createElement('p');empty.className='muted small';empty.textContent='New updates from SwiftData NG will appear here.';list.append(empty);}
  const badge=document.getElementById('notificationUnreadBadge');if(badge){badge.textContent=unread>99?'99+':String(unread);badge.classList.toggle('hidden',unread===0);}
  const allButton=document.getElementById('markAllNotificationsRead');if(allButton)allButton.disabled=unread===0;
 }
+async function markGeneralNotificationRead(id){const status=document.getElementById('notificationsStatus');try{const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)throw new Error('Please sign in again.');const {error}=await supabaseClient.from('general_notification_reads').upsert({user_id:user.id,notification_id:id,read_at:new Date().toISOString()},{onConflict:'user_id,notification_id'});if(error)throw error;await loadNotifications();}catch(error){console.error('Mark announcement read error:',error);if(status)status.textContent='Could not update announcement: '+error.message;}}
 async function markNotificationRead(id){const status=document.getElementById('notificationsStatus');try{const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)throw new Error('Please sign in again.');const {error}=await supabaseClient.from('notifications').update({is_read:true,read_at:new Date().toISOString()}).eq('id',id).eq('user_id',user.id);if(error)throw error;await loadNotifications();}catch(error){console.error('Mark notification read error:',error);if(status)status.textContent='Could not update notification: '+error.message;}}
 async function markAllNotificationsRead(){const status=document.getElementById('notificationsStatus');try{const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)throw new Error('Please sign in again.');const {error}=await supabaseClient.from('notifications').update({is_read:true,read_at:new Date().toISOString()}).eq('user_id',user.id).eq('is_read',false);if(error)throw error;await loadNotifications();}catch(error){console.error('Mark all notifications read error:',error);if(status)status.textContent='Could not update notifications: '+error.message;}}
 async function startNotificationRealtime(){try{const {data:{user},error}=await supabaseClient.auth.getUser();if(error||!user)return;if(notificationChannel&&notificationUserId===user.id)return;stopNotificationRealtime();notificationUserId=user.id;notificationChannel=supabaseClient.channel('customer-notifications-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+user.id},()=>{loadNotifications(true);}).on('postgres_changes',{event:'INSERT',schema:'public',table:'general_notifications'},()=>{loadNotifications(true);}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Notification realtime subscription status:',status);});}catch(error){console.error('Could not start notification realtime:',error);}}
