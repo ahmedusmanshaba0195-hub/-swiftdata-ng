@@ -157,6 +157,75 @@ button:disabled{opacity:.72;cursor:wait}
 #authMessage.auth-error{background:#fff1f0;color:#a52620;border:1px solid #ffd3cf}
 #authMessage.auth-success{background:#edfbf3;color:#087443;border:1px solid #c5efd7}
 
+
+
+/* SwiftData NG visual refresh — navy, emerald and soft-white theme.
+   Presentation only: existing IDs, forms, scripts and Supabase behaviour are preserved. */
+:root{
+ --blue:#08c96b;--navy:#061d35;--ink:#10233f;--muted:#66758b;
+ --bg:#f5f8fc;--line:#e4ebf2;--surface:#ffffff;--soft:#f4f8fb;--input:#ffffff;
+ --sd-primary:#08c96b;--sd-primary-dark:#05a957;--sd-navy:#061d35;
+ --sd-muted:#6b7a90;--sd-border:#e4ebf2;
+}
+body{background:linear-gradient(180deg,#f7fafc 0%,#eef4f8 100%);color:#10233f}
+header{background:rgba(3,23,42,.98)!important;border-bottom:1px solid rgba(12,210,112,.35)!important;color:#fff}
+.brand{color:#fff!important;letter-spacing:-.7px}.brand span{color:#08d477!important}
+header .secondary{background:transparent!important;color:#fff!important;border:1px solid #9aacc0!important}
+header .primary,.primary{background:linear-gradient(135deg,#08d477,#06b85e)!important;color:#032b20!important;box-shadow:0 7px 18px rgba(8,201,107,.16)}
+header .danger{background:#5b2630;color:#fff}
+#home{max-width:1240px}
+#home .home-hero{background:radial-gradient(circle at 76% 50%,rgba(5,201,107,.28),transparent 31%),linear-gradient(112deg,#031b31 0%,#062d43 55%,#07513f 100%);box-shadow:0 20px 48px rgba(3,27,49,.18);border:1px solid rgba(11,220,119,.2);min-height:350px}
+#home .home-hero:before{content:"";position:absolute;right:13%;top:10%;width:230px;height:230px;border:2px solid rgba(15,224,123,.22);border-radius:50%;box-shadow:0 0 0 28px rgba(15,224,123,.06),0 0 0 58px rgba(15,224,123,.035);pointer-events:none}
+#home .home-hero:after{right:-90px;top:-175px;border-color:rgba(15,224,123,.3);box-shadow:0 0 0 42px rgba(15,224,123,.07),0 0 0 86px rgba(15,224,123,.04)}
+#home .hero-kicker{color:#8cf0bd}
+#home .home-hero h1 span{color:#08d477}
+#home .home-hero .hero-description{color:#d5e9e5}
+#home .hero-ctas .hero-outline{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)}
+#home .steps-panel{background:rgba(2,19,34,.55);border-color:rgba(255,255,255,.2);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+#home .step-number{background:rgba(8,212,119,.2);color:#8cf0bd}
+#home .section h2{color:#071f39}
+#home .section-label{color:#05ae5b}
+#home .service-tile{border-color:#e3eaf0;box-shadow:0 7px 22px rgba(13,42,66,.045)}
+#home .service-tile:hover{border-color:#8de3b6;box-shadow:0 12px 26px rgba(8,125,74,.1)}
+#home .service-symbol{background:#e7fbf0;color:#079e54}
+#home .service-tile button{background:#e8f9ef!important;color:#087a45!important}
+#home .network-box{box-shadow:0 7px 22px rgba(13,42,66,.035)}
+#home .account-banner{background:linear-gradient(110deg,#e8fbf0,#f0f8fb);border-color:#c9efda}
+#home .account-banner h3{color:#063b2b}
+#home .account-banner button{background:#08c96b!important;color:#032b20!important}
+#home .footer{border-color:#dce6ed;color:#6d7b8c}
+/* Customer workspace and cards */
+main:not(#home){color:var(--ink)}
+.card,.hero-card,.stat,.table-wrap,.network,.plan,.modal-box{box-shadow:0 5px 20px rgba(12,37,59,.035)}
+.sidebar{background:linear-gradient(180deg,#061d35,#073b3b)!important;border-color:#125849!important;box-shadow:0 10px 28px rgba(3,27,49,.12)}
+.side-btn.active{background:#08d477!important;color:#042b20!important}
+.side-btn:hover{background:rgba(8,212,119,.13);color:#a5f4ca}
+.plan.active{border-color:#08c96b!important;background:#eafbf1!important}
+.selected-price{background:#e8fbf0!important;border-color:#9be6bd!important;color:#075c38!important}
+.notice.success{background:#e8fbf0!important;color:#087443!important;border-color:#a8eac5!important}
+input:focus,select:focus{outline:2px solid rgba(8,201,107,.22);border-color:#08b965}
+body.dark{--blue:#08d477;--navy:#061d35;--bg:#071827;--line:#254052;--surface:#10283a;--soft:#173348;--input:#173348;--sd-primary:#08d477;--sd-navy:#e8fff2}
+body.dark header{background:#031525!important}
+body.dark .side-btn.active{background:#08d477!important;color:#032b20!important}
+@media(max-width:760px){
+ #home .home-hero{background:radial-gradient(circle at 80% 75%,rgba(5,201,107,.22),transparent 35%),linear-gradient(145deg,#031b31,#06443b)}
+ #home .home-hero:before{width:150px;height:150px;right:4%;top:47%}
+}
+
+
+#home .site-footer{margin-top:42px;padding:30px 26px 18px;border-radius:20px;background:linear-gradient(135deg,#102a56 0%,#123b68 58%,#087f68 100%);color:#e8f1ff;text-align:left;box-shadow:0 16px 38px rgba(16,42,86,.16)}
+#home .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;max-width:1050px;margin:0 auto 24px}
+#home .footer-brand{font-size:21px;font-weight:900;color:#fff;margin:0 0 10px}
+#home .footer-brand span{color:#65e6b5}
+#home .footer-copy{max-width:330px;color:#c8d8ec;line-height:1.65;font-size:13px;margin:0}
+#home .footer-heading{font-size:14px;font-weight:800;color:#fff;margin:2px 0 13px}
+#home .footer-links{display:grid;gap:10px}
+#home .footer-links a{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;color:#d9e8fb;text-decoration:none;font-size:13px;font-weight:600}
+#home .footer-links a:hover{color:#65e6b5;text-decoration:underline}
+#home .footer-bottom{border-top:1px solid rgba(220,235,255,.2);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9cce3;font-size:11px}
+#home .footer-bottom a{color:#d9e8fb}
+@media(max-width:650px){#home .site-footer{padding:25px 19px 16px}#home .footer-grid{grid-template-columns:1fr 1fr;gap:23px}#home .footer-about{grid-column:1/-1}#home .footer-bottom{display:block;line-height:1.8}}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -223,9 +292,34 @@ button:disabled{opacity:.72;cursor:wait}
   <button class="primary" onclick="openModal('registerModal')">Create your account&nbsp; →</button>
  </section>
 
- <div class="footer">© <span id="year"></span> SwiftData NG. All rights reserved.
-  <span style="display:block;margin-top:9px"><a href="mailto:ahmedusmanshaba0195@gmail.com">Contact by Gmail</a> · <a href="https://wa.me/2348142179058" target="_blank" rel="noopener">WhatsApp 1</a> · <a href="https://wa.me/2349061430406" target="_blank" rel="noopener">WhatsApp 2</a> · <a href="#termsModal" onclick="event.preventDefault();openModal('termsModal')">Terms &amp; Conditions</a> · <a href="#privacyModal" onclick="event.preventDefault();openModal('privacyModal')">Privacy Policy</a></span>
- </div>
+ <footer class="footer site-footer" aria-label="Website footer">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <div class="footer-brand">SwiftData <span>NG</span></div>
+    <p class="footer-copy">Your convenient destination for data, airtime and wallet services. Fast, simple and reliable VTU services.</p>
+   </div>
+   <div>
+    <h3 class="footer-heading">Quick Links</h3>
+    <nav class="footer-links" aria-label="Quick links">
+     <a href="#home">⌂ &nbsp; Home</a>
+     <a href="#purchase">▤ &nbsp; Our services</a>
+     <a href="#" onclick="event.preventDefault();openModal('loginModal')">⇥ &nbsp; Login</a>
+     <a href="#" onclick="event.preventDefault();openModal('registerModal')">＋ &nbsp; Create account</a>
+     <a href="#termsModal" onclick="event.preventDefault();openModal('termsModal')">▣ &nbsp; Terms &amp; Conditions</a>
+     <a href="#privacyModal" onclick="event.preventDefault();openModal('privacyModal')">▣ &nbsp; Privacy Policy</a>
+    </nav>
+   </div>
+   <div>
+    <h3 class="footer-heading">Follow Us</h3>
+    <nav class="footer-links" aria-label="Follow and contact SwiftData NG">
+     <a href="https://wa.me/2348142179058" target="_blank" rel="noopener noreferrer">◉ &nbsp; WhatsApp</a>
+     <a href="https://wa.me/2349061430406" target="_blank" rel="noopener noreferrer">◉ &nbsp; WhatsApp Support</a>
+     <a href="mailto:ahmedusmanshaba0195@gmail.com">✉ &nbsp; Email us</a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> SwiftData NG. All rights reserved.</span><span>Made for easy everyday connectivity.</span></div>
+ </footer>
 </main>
 <main id="dashboard" class="hidden"><div class="section-title"><div><h2 id="welcome">Customer dashboard</h2><span class="muted small" id="userEmail"></span></div><span class="notice success" id="signedInStatus" role="status">✓ Signed in</span></div>
 <div class="app-layout"><aside class="sidebar" id="customerNav"><div class="side-profile"><strong id="sideCustomerName">SwiftData</strong><span>Wallet balance: <b id="sideWalletBalance">₦0.00</b></span></div><button class="side-btn active" onclick="showPage('overview',this)">⌂ &nbsp; Dashboard</button><button class="side-btn" onclick="showPage('buydata',this)">▥ &nbsp; Buy Data</button><button class="side-btn" onclick="showPage('buyairtime',this)">◩ &nbsp; Buy Airtime</button><button class="side-btn" onclick="showPage('wallet',this)">▰ &nbsp; Fund Wallet</button><button class="side-btn" onclick="showPage('history',this)">▤ &nbsp; Transactions</button><button class="side-btn" onclick="showPage('profile',this)">▣ &nbsp; Account</button><button class="side-btn" onclick="showPage('notifications',this)">🔔 Notifications <span id="notificationUnreadBadge" class="notification-badge hidden" aria-label="Unread notifications">0</span></button><button class="side-btn" onclick="showPage('referrals',this)">🎁 Refer & Earn</button><button class="side-btn" onclick="showPage('cashback',this)">💰 Cashback</button><button class="side-btn" onclick="showPage('offers',this)">🏷️ Offers & Discounts</button><button class="side-btn" onclick="showPage('settings',this)">⚙️ Settings</button><button class="side-btn" onclick="showPage('support',this)">💬 Help & Support</button></aside><div class="dash-main">
