@@ -329,6 +329,19 @@ body:has(#dashboard:not(.hidden)) .dash-main{color:#eaf2f0}
  #dashboard .card{padding:18px}
 }
 
+
+/* Mobile dashboard bottom navigation */
+#dashboardBottomNav{display:none}
+@media(max-width:760px){
+ body:has(#dashboard:not(.hidden)){padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ #dashboard{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+ #dashboardBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:22;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(5,25,23,.97);border-top:1px solid #245344;box-shadow:0 -8px 24px rgba(0,0,0,.22);backdrop-filter:blur(16px)}
+ #dashboardBottomNav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;border-radius:11px;background:transparent;color:#91aaa1;font-size:10px;font-weight:700;line-height:1.1;white-space:nowrap}
+ #dashboardBottomNav button .bottom-nav-icon{display:grid;place-items:center;width:27px;height:25px;font-size:21px;line-height:1}
+ #dashboardBottomNav button.active{color:#27e69a;background:rgba(12,125,82,.2)}
+ #dashboardBottomNav button:focus-visible{outline:2px solid #27e69a;outline-offset:2px}
+}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -483,7 +496,15 @@ body:has(#dashboard:not(.hidden)) .dash-main{color:#eaf2f0}
   <details><summary>How do I contact support?</summary><p class="muted">Submit a ticket here, or use the WhatsApp and Gmail contact links above.</p></details>
  </div>
 </section>
-</div></div></main>
+</div></div>
+<nav id="dashboardBottomNav" aria-label="Customer dashboard navigation">
+ <button type="button" data-page="overview" class="active" onclick="showPage('overview',document.querySelector('#customerNav .side-btn:nth-child(2)'))"><span class="bottom-nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+ <button type="button" data-page="buydata" onclick="showPage('buydata',document.querySelector('#customerNav .side-btn:nth-child(3)'))"><span class="bottom-nav-icon" aria-hidden="true">▤</span><span>Buy Data</span></button>
+ <button type="button" data-page="buyairtime" onclick="showPage('buyairtime',document.querySelector('#customerNav .side-btn:nth-child(4)'))"><span class="bottom-nav-icon" aria-hidden="true">▣</span><span>Airtime</span></button>
+ <button type="button" data-page="wallet" onclick="showPage('wallet',document.querySelector('#customerNav .side-btn:nth-child(5)'))"><span class="bottom-nav-icon" aria-hidden="true">▰</span><span>Wallet</span></button>
+ <button type="button" data-page="history" onclick="showPage('history',document.querySelector('#customerNav .side-btn:nth-child(6)'))"><span class="bottom-nav-icon" aria-hidden="true">≡</span><span>History</span></button>
+</nav>
+</main>
 <div class="modal hidden" id="loginModal"><div class="modal-box"><div class="modal-head"><h2>Login</h2><button class="close" onclick="closeModal('loginModal')">✕</button></div><p class="muted small">Sign in with your SwiftData NG account.</p><label>Email address</label><input id="loginEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password"><button class="primary" style="width:100%;margin-top:18px" onclick="loginCustomer()">Login</button><p class="small"><a href="#" onclick="event.preventDefault();resetPassword()">Forgot password?</a></p><p class="small muted">New here? <a href="#" onclick="switchModal('loginModal','registerModal')">Create an account</a></p></div></div>
 <div class="modal hidden" id="registerModal"><div class="modal-box"><div class="modal-head"><h2>Create account</h2><button class="close" onclick="closeModal('registerModal')">✕</button></div><p class="muted small">Complete the details below to create your SwiftData NG account.</p>
 <label for="regName">1. Full name *</label><input id="regName" autocomplete="name" required placeholder="Enter your full name">
@@ -867,7 +888,7 @@ async function sendSupportReply(event){
  catch(error){console.error('Support reply error:',error);status.textContent='Could not send message: '+error.message;}
  finally{button.disabled=false;}
 }
-function showPage(page,btn){document.querySelectorAll('.dash-page').forEach(x=>x.classList.add('hidden'));const target=document.getElementById('page-'+page);if(!target)return;target.classList.remove('hidden');document.querySelectorAll('.side-btn').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');closeDashboardMenu();if(page==='buydata')loadDataPlans();if(page==='history')loadTransactionHistory();if(page==='notifications')loadNotifications();if(page==='referrals')loadReferrals();if(page==='support')loadSupportTickets();if(page==='overview'){refreshWallet();loadOverviewStats();}}
+function showPage(page,btn){document.querySelectorAll('.dash-page').forEach(x=>x.classList.add('hidden'));const target=document.getElementById('page-'+page);if(!target)return;target.classList.remove('hidden');document.querySelectorAll('.side-btn').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelectorAll('#dashboardBottomNav [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));closeDashboardMenu();if(page==='buydata')loadDataPlans();if(page==='history')loadTransactionHistory();if(page==='notifications')loadNotifications();if(page==='referrals')loadReferrals();if(page==='support')loadSupportTickets();if(page==='overview'){refreshWallet();loadOverviewStats();}}
 function extractPlanList(value,depth=0){if(depth>6||value==null)return[];if(Array.isArray(value)){if(value.some(p=>p&&typeof p==='object'&&(p.variation_code||p.variationCode||p.plan_code||p.code)))return value;for(const item of value){const found=extractPlanList(item,depth+1);if(found.length)return found;}return[];}if(typeof value==='object'){for(const key of ['data','plans','variations','data_plans','products','result']){if(value[key]!==undefined){const found=extractPlanList(value[key],depth+1);if(found.length)return found;}}for(const item of Object.values(value)){const found=extractPlanList(item,depth+1);if(found.length)return found;}}return[];}
 function planCode(p){return String(p.variation_code??p.variationCode??p.plan_code??p.code??'');}
 function planName(p){return String(p.name??p.plan_name??p.title??p.description??p.variation_name??p.data??'Data plan');}
