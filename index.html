@@ -226,6 +226,25 @@ body.dark .side-btn.active{background:#08d477!important;color:#032b20!important}
 #home .footer-bottom a{color:#d9e8fb}
 @media(max-width:650px){#home .site-footer{padding:25px 19px 16px}#home .footer-grid{grid-template-columns:1fr 1fr;gap:23px}#home .footer-about{grid-column:1/-1}#home .footer-bottom{display:block;line-height:1.8}}
 
+
+#home .footer-socials{display:flex;flex-wrap:wrap;gap:10px;max-width:220px}
+#home .social-icon{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:20px;font-weight:800;box-shadow:0 5px 14px rgba(0,0,0,.16);transition:transform .18s ease,filter .18s ease}
+#home .social-icon:hover{transform:translateY(-3px);filter:brightness(1.12);text-decoration:none}
+#home .social-icon svg{width:22px;height:22px;display:block;fill:currentColor}
+#home .social-icon.instagram svg{width:23px;height:23px}
+#home .social-icon.tiktok svg{width:21px;height:21px}
+#home .social-icon.youtube svg{width:23px;height:23px}
+#home .social-icon.snapchat svg{width:23px;height:23px}
+#home .social-icon.facebook{background:#1877f2;font-family:Arial,sans-serif;font-size:25px}
+#home .social-icon.instagram{background:linear-gradient(135deg,#7638c8,#e1306c,#f7a23b)}
+#home .social-icon.tiktok{background:#111}
+#home .social-icon.x-social{background:#111;font-size:17px}
+#home .social-icon.youtube{background:#f00;font-size:16px}
+#home .social-icon.whatsapp{background:#20bd5a}
+#home .social-icon.telegram{background:#229ed9;font-size:18px}
+#home .social-icon.snapchat{background:#ffeb00;color:#111;font-size:17px}
+#home .footer-social-note{margin:12px 0 0;color:#c8d8ec;font-size:11px;line-height:1.5}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -311,11 +330,17 @@ body.dark .side-btn.active{background:#08d477!important;color:#032b20!important}
    </div>
    <div>
     <h3 class="footer-heading">Follow Us</h3>
-    <nav class="footer-links" aria-label="Follow and contact SwiftData NG">
-     <a href="https://wa.me/2348142179058" target="_blank" rel="noopener noreferrer">◉ &nbsp; WhatsApp</a>
-     <a href="https://wa.me/2349061430406" target="_blank" rel="noopener noreferrer">◉ &nbsp; WhatsApp Support</a>
-     <a href="mailto:ahmedusmanshaba0195@gmail.com">✉ &nbsp; Email us</a>
+    <nav class="footer-socials" aria-label="SwiftData NG social media">
+     <a class="social-icon facebook" href="#" onclick="event.preventDefault()" aria-label="Facebook (link coming soon)" title="Facebook — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.7V3.14C16.5 3.05 15.4 3 14.1 3c-2.7 0-4.55 1.65-4.55 4.68V9.6H6.5v3.2h3.05V21h3.95z"/></svg></a>
+     <a class="social-icon instagram" href="#" onclick="event.preventDefault()" aria-label="Instagram (link coming soon)" title="Instagram — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.5h9.6a4.7 4.7 0 0 1 4.7 4.7v9.6a4.7 4.7 0 0 1-4.7 4.7H7.2a4.7 4.7 0 0 1-4.7-4.7V7.2a4.7 4.7 0 0 1 4.7-4.7zm0 1.8a2.9 2.9 0 0 0-2.9 2.9v9.6a2.9 2.9 0 0 0 2.9 2.9h9.6a2.9 2.9 0 0 0 2.9-2.9V7.2a2.9 2.9 0 0 0-2.9-2.9H7.2zm4.8 3.1a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zm0 1.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zm5-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></a>
+     <a class="social-icon tiktok" href="#" onclick="event.preventDefault()" aria-label="TikTok (link coming soon)" title="TikTok — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.1a7.2 7.2 0 0 1-4.3-1.4v7.1a6.2 6.2 0 1 1-5.3-6.1v3.6a2.7 2.7 0 1 0 1.8 2.5V2.5h3.5c.2 2.1 1.8 3.8 4.3 4v1.6z"/></svg></a>
+     <a class="social-icon x-social" href="#" onclick="event.preventDefault()" aria-label="X (link coming soon)" title="X — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 13.6 4.7 22H1.5l7.3-8.4L.8 2h6.5l4.4 7.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+     <a class="social-icon youtube" href="#" onclick="event.preventDefault()" aria-label="YouTube (link coming soon)" title="YouTube — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+     <a class="social-icon whatsapp" href="#" onclick="event.preventDefault()" aria-label="WhatsApp (link coming soon)" title="WhatsApp — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.3 14.7L2.4 22l5.5-1.4A9.7 9.7 0 1 0 12 2zm0 17.6a7.8 7.8 0 0 1-4-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A7.8 7.8 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1s-.6.8-.8.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.5l.4-.4.2-.4c.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3a9 9 0 0 0 3.5 3.1c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+     <a class="social-icon telegram" href="#" onclick="event.preventDefault()" aria-label="Telegram (link coming soon)" title="Telegram — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.6 1 12.1c-1.1-.3-1.1-1.1.2-1.6L20.3 3.1c.9-.3 1.7.2 1.5.2z"/></svg></a>
+     <a class="social-icon snapchat" href="#" onclick="event.preventDefault()" aria-label="Snapchat (link coming soon)" title="Snapchat — link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c-2.7 0-4.5 2-4.5 4.8 0 .8.1 1.7.2 2.5-.4.2-1 .1-1.6-.2-.5-.2-.9-.1-1.1.3-.2.4.1.8.6 1.1.6.4 1.3.6 2 .7-.4 1.3-1.5 2.8-3.2 3.7-.5.3-.6.8-.2 1.1.5.4 1.5.5 2.1.5.3.7.7 1 1.4.9.7-.1 1.4-.3 2.1-.2.7.1 1.3.7 2.2.7s1.5-.6 2.2-.7c.7-.1 1.4.1 2.1.2.7.1 1.1-.2 1.4-.9.6 0 1.6-.1 2.1-.5.4-.3.3-.8-.2-1.1-1.7-.9-2.8-2.4-3.2-3.7.7-.1 1.4-.3 2-.7.5-.3.8-.7.6-1.1-.2-.4-.6-.5-1.1-.3-.6.3-1.2.4-1.6.2.1-.8.2-1.7.2-2.5 0-2.8-1.8-4.8-4.5-4.8z"/></svg></a>
     </nav>
+    <p class="footer-social-note">Our social pages will be connected soon.</p>
    </div>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> SwiftData NG. All rights reserved.</span><span>Made for easy everyday connectivity.</span></div>
