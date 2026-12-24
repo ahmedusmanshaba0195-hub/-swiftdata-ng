@@ -342,6 +342,77 @@ body:has(#dashboard:not(.hidden)) .dash-main{color:#eaf2f0}
  #dashboardBottomNav button:focus-visible{outline:2px solid #27e69a;outline-offset:2px}
 }
 
+
+
+/* Functional appearance themes: explicit palette overrides for the redesigned dashboard. */
+body:not(.dark):has(#dashboard:not(.hidden)){
+  --ink:#12243a;--muted:#66758b;--bg:#f4f7fb;--line:#e3eaf1;--surface:#fff;--soft:#f5f8fb;--input:#fff;
+  background:#f4f7fb!important;color:#12243a!important;
+}
+body:not(.dark):has(#dashboard:not(.hidden)) header{background:#fff!important;color:#12243a!important;border-bottom:1px solid #e3eaf1!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .brand{color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .brand span{color:#08b96a!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard{color:#12243a!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .dash-welcome{background:linear-gradient(120deg,#fff 0%,#f0fbf5 100%)!important;border-color:#cfe9da!important;box-shadow:0 10px 28px rgba(16,42,69,.06)!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .dash-welcome h2{color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .dash-welcome #userEmail{color:#64758a!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .dash-eyebrow{color:#079b58!important}
+body:not(.dark):has(#dashboard:not(.hidden)) .dash-signed{background:#e8f9ef!important;color:#087a48!important;border-color:#b8e8cb!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .sidebar{background:#fff!important;border-color:#e1e9ef!important;box-shadow:0 8px 24px rgba(16,42,69,.06)!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-profile{border-color:#e3eaf1!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-profile strong,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-profile span{color:#34465c!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-btn{color:#42546a!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-btn:hover,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .side-btn.active{background:#e7f8ee!important;color:#087a48!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .stat{background:#fff!important;border-color:#e1e9ef!important;color:#12243a!important;box-shadow:0 8px 24px rgba(16,42,69,.055)!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .stat strong{color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .stat .muted,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .stat-caption{color:#687a8e!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .dashboard-welcome-card{background:linear-gradient(120deg,#eaf9f0,#f4fbf8)!important;border-color:#c8ead6!important;color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .dashboard-welcome-card h3{color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .dashboard-welcome-card p{color:#5d7185!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .card{background:#fff!important;border-color:#e1e9ef!important;color:#12243a!important;box-shadow:0 8px 24px rgba(16,42,69,.05)!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .card h3,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .card h4{color:#102a45!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .card .muted{color:#687a8e!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard input,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard select,
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .plan-picker{background:#fff!important;color:#12243a!important;border-color:#d5dfe8!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .table-wrap{background:#fff!important;border-color:#e1e9ef!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard th{background:#f4f7fa!important;color:#34465c!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard td{color:#34465c!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .secondary{background:#e8f8ef!important;color:#087a48!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .balance-eye{background:#e8f8ef!important;color:#087a48!important;border-color:#bfe8cf!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .notice{background:#fff8e8!important;color:#805b16!important;border-color:#f0dfb8!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboard .notice.success{background:#e8f8ef!important;color:#087a48!important;border-color:#bfe8cf!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboardBottomNav{background:rgba(255,255,255,.97)!important;border-top-color:#dfe8ee!important;box-shadow:0 -8px 24px rgba(16,42,69,.09)!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboardBottomNav button{color:#66788b!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #dashboardBottomNav button.active{color:#078c51!important;background:#e8f8ef!important}
+body:not(.dark):has(#dashboard:not(.hidden)) #lightThemeButton[aria-pressed="true"],
+body:not(.dark):has(#dashboard:not(.hidden)) #darkThemeButton[aria-pressed="true"]{outline:3px solid #08b96a!important;outline-offset:2px}
+
+body.dark:has(#dashboard:not(.hidden)){
+  --ink:#edf6f2;--muted:#a9beb6;--bg:#061a19;--line:#25483e;--surface:#102622;--soft:#142d28;--input:#0a1c1a;
+  background:#061a19!important;color:#edf6f2!important;
+}
+body.dark:has(#dashboard:not(.hidden)) header{background:#061a27!important;color:#fff!important;border-bottom:1px solid #176247!important}
+body.dark:has(#dashboard:not(.hidden)) .brand{color:#fff!important}
+body.dark:has(#dashboard:not(.hidden)) .brand span{color:#19d987!important}
+body.dark:has(#dashboard:not(.hidden)) .dash-welcome{background:radial-gradient(circle at 90% 10%,#08754a55,transparent 38%),linear-gradient(125deg,#0b201f,#0b3029 65%,#064b36)!important;border-color:#1d6650!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboard .card{background:linear-gradient(145deg,#102622,#0d1d20)!important;border-color:#25483e!important;color:#eaf2f0!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboard .card h3,
+body.dark:has(#dashboard:not(.hidden)) #dashboard .card h4{color:#f3faf7!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboard input,
+body.dark:has(#dashboard:not(.hidden)) #dashboard select,
+body.dark:has(#dashboard:not(.hidden)) #dashboard .plan-picker{background:#0a1c1a!important;color:#f0f7f4!important;border-color:#31564b!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboardBottomNav{background:rgba(5,25,23,.97)!important;border-top-color:#245344!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboardBottomNav button{color:#91aaa1!important}
+body.dark:has(#dashboard:not(.hidden)) #dashboardBottomNav button.active{color:#27e69a!important;background:rgba(12,125,82,.2)!important}
+body.dark:has(#dashboard:not(.hidden)) #lightThemeButton[aria-pressed="true"],
+body.dark:has(#dashboard:not(.hidden)) #darkThemeButton[aria-pressed="true"]{outline:3px solid #19d987!important;outline-offset:2px}
+#lightThemeButton,#darkThemeButton{min-height:48px;transition:background .2s ease,color .2s ease,outline-color .2s ease}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -596,7 +667,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_IN'&&session?.user){updateAuthNavigation(true);}
  if(event==='SIGNED_OUT'){stopNotificationRealtime();currentUser=null;updateAuthNavigation(false);showOnly('home');}
 });
-function setTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark',dark);try{localStorage.setItem('swiftdata-theme',dark?'dark':'light');}catch(e){console.warn('Theme preference could not be saved:',e);}const lightBtn=document.getElementById('lightThemeButton'),darkBtn=document.getElementById('darkThemeButton'),status=document.getElementById('themeStatus');if(lightBtn)lightBtn.setAttribute('aria-pressed',String(!dark));if(darkBtn)darkBtn.setAttribute('aria-pressed',String(dark));if(status)status.textContent=dark?'Dark mode is active.':'Light mode is active.';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#101828':'#f4f7fc');}
+function setTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark',dark);document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('swiftdata-theme',dark?'dark':'light');}catch(e){console.warn('Theme preference could not be saved:',e);}const lightBtn=document.getElementById('lightThemeButton'),darkBtn=document.getElementById('darkThemeButton'),status=document.getElementById('themeStatus');if(lightBtn){lightBtn.setAttribute('aria-pressed',String(!dark));lightBtn.classList.toggle('theme-selected',!dark);}if(darkBtn){darkBtn.setAttribute('aria-pressed',String(dark));darkBtn.classList.toggle('theme-selected',dark);}if(status)status.textContent=dark?'Dark navy and emerald mode is active.':'White mode is active.';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#061a27':'#ffffff');}
 function initTheme(){let saved='light';try{saved=localStorage.getItem('swiftdata-theme')||'light';}catch(e){}setTheme(saved==='dark'?'dark':'light');}
 initTheme();
 try{const inviteCode=new URLSearchParams(window.location.search).get('ref');if(inviteCode){const referralInput=document.getElementById('regReferral');if(referralInput)referralInput.value=inviteCode.toUpperCase();}}catch(e){console.warn('Could not read referral link:',e);}
