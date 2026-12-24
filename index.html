@@ -698,7 +698,7 @@ async function loginCustomer(){
  finally{setAuthBusy(button,false,'Signing in...',originalLabel);}
 }
 async function resetPassword(){const email=document.getElementById('loginEmail').value.trim();if(!email){showAuthMessage('Enter your email address first, then choose Forgot password.');return;}try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error)throw error;showAuthMessage('Password reset email sent. Check your inbox.',true);}catch(error){showAuthMessage('Could not send reset email: '+error.message);}}
-async function enterDashboard(){if(!currentUser)return;showOnly('dashboard');document.getElementById('welcome').textContent='Welcome, '+currentUser.name;document.getElementById('userEmail').textContent=currentUser.email;const sideName=document.getElementById('sideCustomerName');if(sideName)sideName.textContent=currentUser.name||'SwiftData';document.getElementById('profileEmail').value=currentUser.email;document.getElementById('profileName').value=currentUser.name;document.getElementById('profilePhone').value=currentUser.phone||'';showPage('overview',document.querySelector('#customerNav .side-btn'));await Promise.allSettled([refreshWallet(),loadOverviewStats(),loadNotifications(),startNotificationRealtime()]);await ensureTransactionPin();}
+async function enterDashboard(){if(!currentUser)return;showOnly('dashboard');document.getElementById('welcome').textContent='Welcome, '+currentUser.name;document.getElementById('userEmail').textContent=currentUser.email;const sideName=document.getElementById('sideCustomerName');if(sideName)sideName.textContent=currentUser.name||'SwiftData';document.getElementById('profileEmail').value=currentUser.email;document.getElementById('profileName').value=currentUser.name;document.getElementById('profilePhone').value=currentUser.phone||'';showPage('overview',document.querySelector('#customerNav .side-btn'));await Promise.allSettled([refreshWallet(),loadOverviewStats(),loadNotifications(),startNotificationRealtime()]);const pinReady=await ensureTransactionPin();if(pinReady){await loadNotifications(true);}}
 async function ensureTransactionPin(){
  transactionPinReady=false;
  const message=document.getElementById('transactionPinSetupMessage');
@@ -721,7 +721,7 @@ async function saveTransactionPin(){
   const {data,error}=await supabaseClient.functions.invoke('set-transaction-pin',{body:{action:'set',pin}});
   if(error)throw error;
   if(!data?.success)throw new Error(data?.error||'Could not create PIN.');
-  transactionPinReady=true;document.getElementById('transactionPinNew').value='';document.getElementById('transactionPinConfirm').value='';closeModal('transactionPinSetupModal');alert('Your transaction PIN has been created. You can now make purchases.');showUnreadNotificationPopups(pendingUnreadNotifications);
+  transactionPinReady=true;document.getElementById('transactionPinNew').value='';document.getElementById('transactionPinConfirm').value='';closeModal('transactionPinSetupModal');alert('Your transaction PIN has been created. You can now make purchases.');await loadNotifications(true);
  }catch(error){console.error('Transaction PIN setup error:',error);message.textContent=error.message||'Could not save PIN. Please try again.';}
  finally{button.disabled=false;button.textContent='Create PIN';}
 }
@@ -853,7 +853,18 @@ async function markPopupNotificationRead(){
  }catch(error){console.error('Popup notification read error:',error);errorBox.textContent='Could not mark as read: '+error.message;}
  finally{button.disabled=false;button.textContent='Mark as read';}
 }
-function dismissNotificationPopup(){activePopupNotification=null;document.getElementById('unreadNotificationModal')?.classList.add('hidden');}
+function dismissNotificationPopup(){
+ if(activePopupNotification){
+  pendingUnreadNotifications=pendingUnreadNotifications.filter(x=>String(x.id)!==String(activePopupNotification.id));
+ }
+ activePopupNotification=null;
+ if(pendingUnreadNotifications.length){
+  activePopupNotification=pendingUnreadNotifications[0];
+  renderActiveNotificationPopup();
+ }else{
+  document.getElementById('unreadNotificationModal')?.classList.add('hidden');
+ }
+}
 
 function renderNotifications(items){
  const list=document.getElementById('notificationsList');if(!list)return;list.replaceChildren();let unread=0;
