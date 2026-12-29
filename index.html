@@ -994,7 +994,62 @@ function toggleDataPlans(){const container=document.getElementById('dataPlansCon
 function selectPlan(button,plan){document.querySelectorAll('#dataPlansContainer .plan').forEach(b=>b.classList.remove('active'));button.classList.add('active');selectedPlan=plan;const priceBox=document.getElementById('selectedDataPrice'),priceValue=document.getElementById('selectedDataPriceValue'),planNameBox=document.getElementById('selectedDataPlanName'),container=document.getElementById('dataPlansContainer'),toggle=document.getElementById('dataPlanToggle');planNameBox.textContent=plan.validity?plan.plan+' · '+plan.validity:plan.plan;priceValue.textContent=naira(plan.price);priceBox.classList.remove('hidden');container.classList.add('hidden');document.getElementById('dataPlanBrowser').classList.add('hidden');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='Change data plan <span aria-hidden="true">▾</span>';toggle.firstChild.textContent=plan.plan+' — Change plan ';}
 async function loadDataPlans(){const request=++dataPlansRequestNumber,network=document.getElementById('dataNetwork').value.toLowerCase(),providerNetwork=network,status=document.getElementById('dataPlansStatus'),container=document.getElementById('dataPlansContainer');selectedPlan=null;allDataPlans=[];document.getElementById('dataPlanBrowser').classList.add('hidden');document.getElementById('dataCategoryChips').innerHTML='';container.innerHTML='';container.classList.add('hidden');const toggle=document.getElementById('dataPlanToggle');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='Select a data plan <span aria-hidden="true">▾</span>';document.getElementById('selectedDataPrice').classList.add('hidden');document.getElementById('selectedDataPlanName').textContent='';document.getElementById('selectedDataPriceValue').textContent='';status.className='notice';status.classList.remove('hidden');status.textContent='Loading '+network+' data plans...';try{const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();if(sessionError||!session)throw new Error('Please sign in again to load data plans.');const response=await fetch(`${SUPABASE_URL}/functions/v1/geodnatech-data-plans?network=${encodeURIComponent(providerNetwork)}`,{method:'GET',headers:{Authorization:`Bearer ${session.access_token}`,apikey:SUPABASE_PUBLISHABLE_KEY,Accept:'application/json'}});let result;try{result=await response.json();}catch{throw new Error('The data-plan service returned an unreadable response.');}if(request!==dataPlansRequestNumber)return;console.log('Data plan response:',result);if(!response.ok||result.success!==true)throw new Error(result?.provider_response?.message||result?.message||result?.error||`Request failed (${response.status})`);const list=extractPlanList(result.plans);allDataPlans=list.map(p=>({name:planName(p),validity:planValidity(p),variationCode:planCode(p),price:planPrice(p),category:planCategory(p),network})).filter(p=>p.variationCode&&Number.isFinite(p.price)&&p.price>0);populateDataCategories();if(!allDataPlans.length){status.className='notice';status.textContent='No valid data plans were returned for this network. Please contact support.';console.warn('No usable data plans returned:',result.plans);return;}renderDataPlans();}catch(error){if(request!==dataPlansRequestNumber)return;console.error('Data plans loading error:',error);status.className='notice';status.classList.remove('hidden');status.textContent='Could not load data plans: '+error.message;}}
 
-async function placeOrder(type){const phone=(type==='data'?document.getElementById('dataPhone').value:document.getElementById('airPhone').value).trim();if(!/^0\d{10}$/.test(phone)){alert('Enter a valid 11-digit Nigerian phone number.');return;}if(type==='data'&&!selectedPlan){alert('Please select a data plan from the available catalogue.');return;}const network=(type==='data'?selectedPlan.network:document.getElementById('airNetwork').value).toLowerCase(),normalizedNetwork=network==='9mobile'?'t2mobile':network,amount=type==='data'?Number(selectedPlan.price):Number(document.getElementById('airAmount').value);if(!Number.isFinite(amount)||amount<=0||(type==='airtime'&&amount<50)){alert('Enter a valid amount (minimum airtime is ₦50).');return;}const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();if(sessionError||!session){alert('Please sign in again before placing an order.');return;}if(!transactionPinReady){await ensureTransactionPin();if(!transactionPinReady)return;}const transactionPin=await requestTransactionPin();if(transactionPin===null)return;const button=document.querySelector(`#page-buy${type==='data'?'data':'airtime'} .primary`);button.disabled=true;button.textContent='Submitting order...';try{const purchaseFunction=type==='data'?'geodnatech-purchase':'geodnatech-airtime-purchase';const {data,error}=await supabaseClient.functions.invoke(purchaseFunction,{body:{type,network:normalizedNetwork,phone,amount,variation_code:type==='data'?selectedPlan.variationCode:null,transaction_pin:transactionPin,idempotency_key:crypto.randomUUID()},headers:{Authorization:`Bearer ${session.access_token}`}});if(error)throw error;if(!data?.success)throw new Error(data?.message||data?.error||'The provider has not confirmed this order.');alert(data.status==='completed'?'Your order was completed successfully.':'Your order is being processed. Check Transactions for updates.');await Promise.allSettled([refreshWallet(),loadOverviewStats(),loadTransactionHistory()]);}catch(error){console.error('VTU purchase failed:',error);let detail=error?.message||'Unknown purchase error';try{if(error?.context&&typeof error.context.clone==='function'){const responseText=await error.context.clone().text();if(responseText){try{const result=JSON.parse(responseText);detail=result.message||result.error||result.details||responseText;}catch{detail=responseText;}}}}catch(readError){console.error('Could not read detailed purchase error:',readError);}alert('We could not complete your purchase at the moment. If your order may still be processing, please check Transactions before trying again. If your wallet was charged for a failed purchase, contact SwiftData NG support.');}finally{button.disabled=false;button.textContent=type==='data'?'Buy data':'Buy airtime';}}
+async function placeOrder(type){
+ const phone=(type==='data'?document.getElementById('dataPhone').value:document.getElementById('airPhone').value).trim();
+ if(!/^0\d{10}$/.test(phone)){alert('Enter a valid 11-digit Nigerian phone number.');return;}
+ if(type==='data'&&!selectedPlan){alert('Please select a data plan from the available catalogue.');return;}
+ const network=(type==='data'?selectedPlan.network:document.getElementById('airNetwork').value).toLowerCase(),normalizedNetwork=network==='9mobile'?'t2mobile':network,amount=type==='data'?Number(selectedPlan.price):Number(document.getElementById('airAmount').value);
+ if(!Number.isFinite(amount)||amount<=0||(type==='airtime'&&amount<50)){alert('Enter a valid amount (minimum airtime is ₦50).');return;}
+ const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+ if(sessionError||!session){alert('Please sign in again before placing an order.');return;}
+ if(!transactionPinReady){await ensureTransactionPin();if(!transactionPinReady)return;}
+ const transactionPin=await requestTransactionPin();if(transactionPin===null)return;
+ const button=document.querySelector(`#page-buy${type==='data'?'data':'airtime'} .primary`);
+ if(!button){alert('The purchase button could not be found. Please refresh the page.');return;}
+ button.disabled=true;button.textContent='Submitting order...';
+ try{
+  const purchaseFunction=type==='data'?'geodnatech-purchase':'geodnatech-airtime-purchase';
+  const {data,error}=await supabaseClient.functions.invoke(purchaseFunction,{body:{type,network:normalizedNetwork,phone,amount,variation_code:type==='data'?selectedPlan.variationCode:null,transaction_pin:transactionPin,idempotency_key:crypto.randomUUID()},headers:{Authorization:`Bearer ${session.access_token}`}});
+  if(error)throw error;
+  if(!data?.success){const failed=new Error(data?.message||data?.error||'The provider has not confirmed this order.');failed.serverData=data;throw failed;}
+  alert(data.status==='completed'?'Your order was completed successfully.':'Your order is being processed. Check Transactions for updates.');
+  await Promise.allSettled([refreshWallet(),loadOverviewStats(),loadTransactionHistory()]);
+ }catch(error){
+  console.error('VTU purchase failed:',error);
+  let detail=String(error?.message||'Unknown purchase error');
+  let statusCode=Number(error?.status||error?.context?.status||0);
+  if(error?.serverData){detail=String(error.serverData.message||error.serverData.error||detail);statusCode=Number(error.serverData.statusCode||error.serverData.status_code||statusCode);}
+  try{
+   if(error?.context&&typeof error.context.clone==='function'){
+    const responseText=await error.context.clone().text();
+    if(responseText){try{const result=JSON.parse(responseText);detail=String(result.message||result.error||result.details||detail);statusCode=Number(result.statusCode||result.status_code||statusCode);}
+    catch{if(!detail||detail==='Unknown purchase error')detail=responseText;}}
+   }
+  }catch(readError){console.error('Could not read detailed purchase error:',readError);}
+  const combined=(detail+' '+(error?.serverData?.message||'')).toLowerCase();
+  let customerMessage;
+  if(statusCode===423||/pin.{0,30}(locked|lockout)|locked.{0,30}pin|too many incorrect pin|temporarily locked/.test(combined)){
+   customerMessage='Your transaction PIN is temporarily locked after multiple incorrect attempts. Please try again after the lock period.';
+  }else if(/incorrect.{0,20}pin|invalid.{0,20}pin|wrong.{0,20}pin|pin.{0,20}(incorrect|invalid|does not match)|transaction pin.{0,20}(failed|invalid)/.test(combined)){
+   customerMessage='Incorrect transaction PIN. Please enter the correct 4-digit PIN and try again.';
+  }else if(/insufficient.{0,30}(wallet|balance)|wallet.{0,30}(insufficient|low)|not enough.{0,20}(wallet|balance)/.test(combined)){
+   customerMessage='Insufficient wallet balance. Please fund your wallet and try again.';
+  }else if(/invalid plan configuration|plan.{0,30}(not found|unavailable|invalid)|variation.{0,20}(not found|invalid)/.test(combined)){
+   customerMessage='This data plan is currently unavailable. Please select another plan or contact support.';
+  }else if(/session.{0,20}(expired|invalid)|unauthorized|jwt|authentication/.test(combined)||statusCode===401){
+   customerMessage='Your session may have expired. Please sign out, sign in again and retry.';
+  }else if(/already.{0,20}processing|pending|still processing/.test(combined)||statusCode===409||statusCode===202){
+   customerMessage='Your purchase may still be processing. Please check Transactions before trying again.';
+  }else if(/provider|supplier|network.{0,20}(error|unavailable|failed)|timeout|timed out/.test(combined)||statusCode>=500){
+   customerMessage='The data or airtime provider is temporarily unavailable. Please check Transactions before trying again.';
+  }else{
+   customerMessage='We could not complete your purchase. Please check Transactions before trying again. If the issue continues, contact SwiftData NG support.';
+  }
+  alert(customerMessage);
+ }finally{
+  button.disabled=false;button.textContent=type==='data'?'Buy data':'Buy airtime';
+ }
+}
 let walletAmountsHidden = false;
 function setWalletAmounts(formatted){
  document.querySelectorAll('[data-wallet-amount]').forEach(el=>{el.dataset.realAmount=formatted;el.textContent=walletAmountsHidden?'••••••':formatted;});
