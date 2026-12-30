@@ -697,7 +697,7 @@ async function loginCustomer(){
  finally{setAuthBusy(button,false,'Signing in...',originalLabel);}
 }
 async function resetPassword(){const email=document.getElementById('loginEmail').value.trim();if(!email){showAuthMessage('Enter your email address first, then choose Forgot password.');return;}try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error)throw error;showAuthMessage('Password reset email sent. Check your inbox.',true);}catch(error){showAuthMessage('Could not send reset email: '+error.message);}}
-async function enterDashboard(){if(!currentUser)return;showOnly('dashboard');document.getElementById('welcome').textContent='Welcome, '+currentUser.name;document.getElementById('userEmail').textContent=currentUser.email;const sideName=document.getElementById('sideCustomerName');if(sideName)sideName.textContent=currentUser.name||'SwiftData';document.getElementById('profileEmail').value=currentUser.email;document.getElementById('profileName').value=currentUser.name;document.getElementById('profilePhone').value=currentUser.phone||'';showPage('overview',document.querySelector('#customerNav .side-btn'));await Promise.allSettled([refreshWallet(),loadOverviewStats()]);await ensureTransactionPin();await Promise.allSettled([loadNotifications(),startNotificationRealtime()]);}
+async function enterDashboard(){if(!currentUser)return;showOnly('dashboard');document.getElementById('welcome').textContent='Welcome, '+currentUser.name;document.getElementById('userEmail').textContent=currentUser.email;const sideName=document.getElementById('sideCustomerName');if(sideName)sideName.textContent=currentUser.name||'SwiftData';document.getElementById('profileEmail').value=currentUser.email;document.getElementById('profileName').value=currentUser.name;document.getElementById('profilePhone').value=currentUser.phone||'';showPage('overview',document.querySelector('#customerNav .side-btn'));await Promise.allSettled([refreshWallet(),loadOverviewStats()]);await ensureTransactionPin();await Promise.allSettled([loadNotifications(true),startNotificationRealtime()]);}
 async function ensureTransactionPin(){
  transactionPinReady=false;
  const message=document.getElementById('transactionPinSetupMessage');
@@ -808,7 +808,7 @@ async function loadNotifications(showPopup=false){
   renderNotifications(combined);
   const unread=[...personal.filter(x=>!x.is_read),...general.filter(x=>!x.is_read)].sort((a,b)=>new Date(b._date||0)-new Date(a._date||0));
   status.textContent=combined.length?`Showing ${personal.length} personal notification${personal.length===1?'':'s'} and ${general.length} general update${general.length===1?'':'s'}.`:'There are no notifications right now.';
-  if(showPopup&&transactionPinReady)showUnreadNotificationPopups(unread);
+  if(showPopup)showUnreadNotificationPopups(unread);
   return unread;
  }catch(error){console.error('Notifications loading error:',error);status.textContent='Could not load notifications: '+error.message;return [];}
 }
