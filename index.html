@@ -629,7 +629,7 @@ const SUPABASE_URL="https://abhfvhdeaantgtnsdgkq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_A9DIs_Hsqd95VrQkiBJpXQ_hbwbPHay";
 if(!window.supabase||!window.supabase.createClient)throw new Error('Supabase library failed to load. Check your internet connection and reload.');
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let selectedPlan=null,currentUser=null,dataPlansRequestNumber=0,allDataPlans=[],notificationChannel=null,notificationUserId=null,transactionPinReady=false,transactionPinResolver=null,pendingUnreadNotifications=[],activePopupNotification=null;
+let selectedPlan=null,currentUser=null,dataPlansRequestNumber=0,allDataPlans=[],notificationChannel=null,notificationUserId=null,transactionPinReady=false,transactionPinResolver=null,pendingUnreadNotifications=[],activePopupNotification=null,notificationPopupSeenIds=new Set();
 document.getElementById('year').textContent=new Date().getFullYear();
 function naira(n){return new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:2}).format(n);}
 function showAuthMessage(message,success=false){let box=document.getElementById('authMessage');if(!box){const modal=document.querySelector('#loginModal .modal-box');box=document.createElement('div');box.id='authMessage';box.className='notice';box.style.marginTop='12px';box.setAttribute('role','status');box.setAttribute('aria-live','polite');modal.appendChild(box);}box.className='notice '+(success?'success auth-success':'auth-error');box.textContent=message;}
