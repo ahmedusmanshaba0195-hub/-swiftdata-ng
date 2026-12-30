@@ -795,7 +795,7 @@ async function loadNotifications(showPopup=false){
   const now=new Date().toISOString();
   const [personalResult,generalResult,generalReadsResult]=await Promise.all([
    supabaseClient.from('notifications').select('id,title,message,notification_type,is_read,created_at,metadata').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50),
-   supabaseClient.from('general_notifications').select('id,title,message,notification_type,published_at,created_at,metadata').eq('is_active',true).lte('published_at',now).or('expires_at.is.null,expires_at.gt.'+now).order('published_at',{ascending:false}).limit(50),
+   supabaseClient.from('general_notifications').select('id,title,message,notification_type,published_at,created_at').eq('is_active',true).lte('published_at',now).or('expires_at.is.null,expires_at.gt.'+now).order('published_at',{ascending:false}).limit(50),
    supabaseClient.from('general_notification_reads').select('notification_id').eq('user_id',user.id)
   ]);
   if(personalResult.error)throw personalResult.error;
@@ -822,7 +822,6 @@ function showUnreadNotificationPopups(items){
    pendingUnreadNotifications.push(item);known.add(id);notificationPopupSeenIds.add(id);
   }
  });
- if(!transactionPinReady)return;
  if(activePopupNotification){renderActiveNotificationPopup();return;}
  if(!pendingUnreadNotifications.length){modal.classList.add('hidden');return;}
  activePopupNotification=pendingUnreadNotifications.shift();
@@ -866,7 +865,7 @@ function dismissNotificationPopup(){
  }
  const modal=document.getElementById('unreadNotificationModal');
  modal?.classList.add('hidden');
- if(pendingUnreadNotifications.length&&transactionPinReady){
+ if(pendingUnreadNotifications.length){
   activePopupNotification=pendingUnreadNotifications.shift();
   renderActiveNotificationPopup();
   modal?.classList.remove('hidden');
